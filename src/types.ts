@@ -1,37 +1,32 @@
-export type AssetCategory = 'cash' | 'stock' | 'bond' | 'real_estate' | 'crypto' | 'other';
+export type ArticleType = 'howto' | 'experience' | 'opinion' | 'essay';
+export type Tone = 'casual' | 'polite';
 
-export interface Asset {
-  id: string;
-  name: string;
-  category: AssetCategory;
-  amount: number;
-  purchasePrice?: number;
-  purchaseDate?: string;
-  note?: string;
+export const ARTICLE_TYPE_LABELS: Record<ArticleType, string> = {
+  howto: 'ノウハウ・ハウツー',
+  experience: '体験談・経験',
+  opinion: '考察・意見',
+  essay: 'エッセイ・日記',
+};
+
+export const TONE_LABELS: Record<Tone, string> = {
+  casual: 'カジュアル（〜ですよね、〜んです）',
+  polite: '丁寧（です・ます調）',
+};
+
+export interface GeneratorOptions {
+  type: ArticleType;
+  tone: Tone;
 }
 
-export type TransactionType = 'income' | 'expense' | 'transfer';
-
-export interface Transaction {
-  id: string;
-  date: string;
-  type: TransactionType;
-  category: string;
-  amount: number;
-  description: string;
+export interface ArticleSection {
+  heading: string;
+  content: string;
 }
 
-export interface Goal {
-  id: string;
+export interface GeneratedArticle {
   title: string;
-  targetAmount: number;
-  currentAmount: number;
-  deadline: string;
-  category: AssetCategory;
-}
-
-export interface AppState {
-  assets: Asset[];
-  transactions: Transaction[];
-  goals: Goal[];
+  intro: string;
+  sections: ArticleSection[];
+  conclusion: string;
+  hashtags: string[];
 }
